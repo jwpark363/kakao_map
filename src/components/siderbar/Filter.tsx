@@ -1,10 +1,9 @@
-import {  ColorChip } from "./SiderbarStyled";
 import { LegendList } from "../../datas/legend"
 import { useKeyStore, type SortKey } from "../../store/FilterStore";
 import styled from "styled-components";
 
 export default function Filter(){
-const {filterKey, sortKey, setFilterKey, setSortKey} = useKeyStore()
+const {filterKeys, sortKey, setFilterKeys, setSortKey} = useKeyStore()
 return(
 <Container>
     <CircleList aria-label="상태 필터">
@@ -13,10 +12,11 @@ return(
             <Label title={`필터 ${item.label}`}>
             <Input
                 type="checkbox"
-                checked={true}
+                checked={filterKeys.includes(item.key)}
                 aria-label={item.label}
+                onChange={() => setFilterKeys(item.key)}
             />
-            <ColorChip $color={item.color} $size="big" />
+            <ColorChip $color={item.color} />
             </Label>
         </Item>
     ))}
@@ -68,6 +68,16 @@ const Input = styled.input`
   opacity: 0;
   pointer-events: none;
 `;
+
+const ColorChip = styled.span<{ $color: string;}>`
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: ${({ $color }) => $color};
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: inline-block;
+`;
+
 const FilterRow = styled.div`
   display: flex;
   justify-content: flex-end;

@@ -21,7 +21,7 @@ import { ColorChip, Header, HeaderTitle, InfoBox, InfoLabel,
   InfoRow, InfoValue, SubTitle, Select, 
   ChipMeta} from "./siderbar/SiderbarStyled";
 import Filter from "./siderbar/Filter";
-import PointList from "./siderbar/PointList";
+import PointList from "./siderbar/PointPanel";
 
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);

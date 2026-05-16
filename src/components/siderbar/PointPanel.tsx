@@ -1,5 +1,6 @@
 import { getLegendColor } from "../../datas/legend";
 import { formatFloat, formatNumber, rateToFilterKey } from "../../lib/format";
+import { useKeyStore } from "../../store/FilterStore";
 import type { Reservoir } from "../../types/reservoir";
 import { ColorChip, NameButton, Table, TableCard } from "./SiderbarStyled";
 
@@ -8,6 +9,8 @@ interface Props{
 }
 //button 선택시 state 처리 필요
 export default function PointList({reservoirList}:Props){
+const {selectedId, setSelectedId} = useKeyStore()
+console.log(selectedId)
 return(
 <TableCard>
     <Table>
@@ -27,7 +30,7 @@ return(
             return (
             <tr key={r.id}>
                 <td>
-                <NameButton onClick={() => console.log(r.id)} type="button">
+                <NameButton onClick={() => setSelectedId(r.id)} type="button">
                     <ColorChip $color={color ?? "#999"} />
                     {r.name}
                 </NameButton>

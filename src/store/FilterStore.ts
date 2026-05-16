@@ -21,19 +21,35 @@ export type TabKey =
   | "spec";
 
 interface KeyState {
-  filterKey: FilterKey;
+  filterKeys: FilterKey[];
   sortKey: SortKey;
   tabKey: string;
-  setFilterKey: (key: FilterKey) => void;
+  selectedId: string | null;
+  setFilterKeys: (key: FilterKey) => void;
   setSortKey: (key: SortKey) => void;
   setTabKey: (key: TabKey) => void;
+  setSelectedId: (id:string | null) => void;
 }
 
 export const useKeyStore = create<KeyState>((set) => ({
-  filterKey: "all",
+  filterKeys: ["under60","between60and80","between80and90","between90and100","stop"],
   sortKey: "all",
   tabKey: "measure",
-  setFilterKey: (key) => set({ filterKey: key}),
+  selectedId: "GAEUM",
+  setFilterKeys: (key) => 
+    set((state) => {
+      console.log(key)
+      if(key === "all") return {
+        filterKeys:["under60","between60and80","between80and90","between90and100","stop"]
+      }
+      const exists = state.filterKeys.includes(key)
+      return{
+        filterKeys: exists
+        ? state.filterKeys.filter((v) => v !== key)
+        : [...state.filterKeys, key]
+      }
+    }),
   setSortKey: (key) => set({ sortKey: key }),
   setTabKey: (key) => set({ tabKey: key }),
+  setSelectedId: (id) => set({ selectedId: id }),
 }));

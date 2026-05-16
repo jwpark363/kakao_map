@@ -2,7 +2,7 @@ import styled from "styled-components";
 import Header from "./ListPanelHeader";
 import { mockReservoirs } from "../../datas/mock";
 import Filter from "./Filter";
-import PointList from "./PointList";
+import PointList from "./PointPanel";
 
 export default function StatusListPanel(){
     return(

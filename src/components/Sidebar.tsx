@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import StatusListPanel from "./siderbar/ListPanel";
 import styled from "styled-components";
+import DetailStatusPanel from "./siderbar/DetailPanel";
 
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
@@ -17,11 +18,10 @@ export default function Sidebar() {
       >
         {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
       </Toggle>
-
       {/* 상황 패널 */}
-      <StatusListPanel />
-
+      {/* <StatusListPanel /> */}
       {/* 상세 패널 */}
+      <DetailStatusPanel />
     </Container>
   );
 }

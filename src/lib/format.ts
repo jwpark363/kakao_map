@@ -9,12 +9,14 @@ export function rateToFilterKey(rate: number, status: ReservoirStatus): FilterKe
 }
 
 export function formatNumber(n: number) {
-  return n.toLocaleString("ko-KR");
+  if(n) return n.toLocaleString("ko-KR");
+  return 0
 }
 
 export function formatFloat(n: number, digits = 1) {
-  return n.toLocaleString("ko-KR", {
+  if(n)  return n.toLocaleString("ko-KR", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
+  return 0
 }

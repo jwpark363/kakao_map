@@ -93,7 +93,7 @@ export const mockReservoirs: Reservoir[] = [
   {
     id: "GURYONG",
     name: "구룡",
-    status: "normal",
+    status: "stop",
     waterLevel: 4.8,
     waterRate: 75.3,
     waterAmount: 51200,
